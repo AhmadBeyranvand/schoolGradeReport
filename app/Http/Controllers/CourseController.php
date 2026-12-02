@@ -27,8 +27,8 @@ class CourseController extends Controller
             'titles' => [],
             'values' => []
         ];
-        $lastYear = Grade::orderBy('year', 'desc')->first()->year;
-        $lastSemester = Grade::orderBy('semester', 'desc')->first()->semester;
+        $lastYear = optional(Grade::orderBy('year', 'desc')->first())->year;
+        $lastSemester = optional(Grade::orderBy('semester', 'desc')->first())->semester;
         $averageGrade = DB::table('grades as g')
             ->select(DB::raw('avg(amount) as avg'), 'c.title')
             ->join('courses as c', 'g.course_id', '=', 'c.id')

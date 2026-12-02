@@ -30,7 +30,7 @@ class UserController extends Controller
             ->where('amount', '<>', 0);
         $noData = $gradeOfStudent->count() > 0 ? false : true;
         $data = [
-            'level' => $this->replaceNumbersWithWords(Classroom::find(auth()->user()->classroom_id)->level),
+            'level' => $this->replaceNumbersWithWords(optional(Classroom::find(auth()->user()->classroom_id))->level ?? ''),
             'countOfClassmates' => User::where("classroom_id", auth()->user()->classroom_id)->count() - 1,
             'countOfCourses' => 0,
             'numberOfAccepted' => "-",
@@ -67,15 +67,15 @@ class UserController extends Controller
                 ]);
             }
             $data = [
-                'level' => $this->replaceNumbersWithWords(Classroom::find(auth()->user()->classroom_id)->level),
+                'level' => $this->replaceNumbersWithWords(optional(Classroom::find(auth()->user()->classroom_id))->level ?? ''),
                 'countOfClassmates' => User::where("classroom_id", auth()->user()->classroom_id)->count() - 1,
                 'countOfCourses' => Course::where(
                     'level',
-                    Classroom::find(auth()->user()->classroom_id)->level
+                    optional(Classroom::find(auth()->user()->classroom_id))->level ?? ''
                 )
                     ->where(
                         'field_id',
-                        Classroom::find(auth()->user()->classroom_id)->field_id
+                        optional(Classroom::find(auth()->user()->classroom_id))->field_id ?? ''
                     )
                     ->count(),
                 'numberOfAccepted' => $gradeOfStudent->where("amount", ">=", "10")->count(),
@@ -105,7 +105,7 @@ class UserController extends Controller
         $lastSemester = $gradeItem->orderBy('semester', 'desc')->first()->semester;
 
         $userInfo['year'] = $lastYear;
-        $userInfo['level'] = $this->replaceNumbersWithWords(intval(Classroom::find(auth()->user()->classroom_id)->level));
+        $userInfo['level'] = $this->replaceNumbersWithWords(intval(optional(Classroom::find(auth()->user()->classroom_id))->level ?? ''));
         $userInfo['semester'] = $this->replaceNumbersWithWords($lastSemester);
         $grades = Grade::where('student_id', auth()->id())
             ->where('amount', '<>', '0')

@@ -46,4 +46,55 @@
         </div>
     </form>
 
+    <!-- Pre-registration link -->
+    <div class="mt-10 text-center">
+        <p class="text-gray-600 dark:text-gray-400 mb-3">
+            دانش‌آموز جدید برای پذیرش در مدرسه؟
+            <a href="{{ route('pre_registration_create') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+                درخواست پیش‌ثبت‌نام جدید
+            </a>
+        </p>
+    </div>
+
+    <!-- Registration tracking section -->
+    <div class="mt-10 max-w-md mx-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl">
+            <h3 class="text-lg font-bold mb-4">ردیابی وضعیت ثبت‌نام</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                با کد ملی و رمزعبور موقت دریافت شده در زمان پیش‌ثبت‌نام، وضعیت درخواست خود را بررسی کنید.
+            </p>
+            @if ($errors->has('national_id'))
+                <div class="bg-red-100 border border-red-200 p-4 rounded-lg text-red-800 mb-6">
+                    {{ $errors->first('national_id') }}
+                </div>
+            @endif
+            <form method="POST" action="{{ route('pre_registration_authenticate') }}">
+                @csrf
+
+                <div class="mb-6">
+                    <x-input-label for="national_id" value="کد ملی" />
+                    <x-text-input id="national_id" name="national_id" :value="old('national_id')" required autofocus maxlength="10" />
+                    <x-input-error :messages="$errors->get('national_id')" class="mt-2" />
+                </div>
+
+                <div class="mb-6">
+                    <x-input-label for="password" value="رمزعبور" />
+                    <x-text-input id="password" name="password" type="password" required autocomplete="current-password" />
+                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                </div>
+
+                <x-primary-button class="w-full">
+                    بررسی وضعیت
+                </x-primary-button>
+            </form>
+
+            <p class="mt-6 text-sm text-gray-600 dark:text-gray-400 text-center">
+                هنوز پیش‌ثبت‌نام نکرده‌اید؟
+                <a href="{{ route('pre_registration_create') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+                    درخواست پیش‌ثبت‌نام جدید
+                </a>
+            </p>
+        </div>
+    </div>
+
 </x-guest-layout>
