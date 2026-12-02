@@ -35,7 +35,8 @@ class UserController extends Controller
             'countOfCourses' => 0,
             'numberOfAccepted' => "-",
             'gradeStatus' => [],
-            'countOfGrades' => 0
+            'countOfGrades' => 0,
+            'classroomStats' => []
         ];
         if (!$noData) {
             $lastYear = $gradeOfStudent->orderBy("year", "desc")->get("year")[0]['year'];
@@ -81,6 +82,7 @@ class UserController extends Controller
                 'numberOfAccepted' => $gradeOfStudent->where("amount", ">=", "10")->count(),
                 'gradeStatus' => $gradeStatus,
                 'countOfGrades' => $gradeOfStudent->count(),
+                'classroomStats' => []
                 // 'firstGradeTime' => $noData ? "بدون تاریخ" : Jalalian::forge($gradeOfStudent->orderByDesc("created_at")->first()->created_at)->format("%A, %d/%m/%Y"),
                 // 'lastGradeTime' => $noData ? "بدون تاریخ" : Jalalian::forge($gradeOfStudent->orderBy("created_at")->first()->created_at)->format("%A, %d/%m/%Y")
             ];
