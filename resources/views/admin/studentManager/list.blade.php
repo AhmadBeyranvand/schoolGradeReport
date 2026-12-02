@@ -7,6 +7,11 @@
 				<div
 					class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-6 text-gray-900 dark:text-gray-100 w-full">
 
+					<div class="flex justify-between items-end mb-4">
+						<h2 class="text-lg font-semibold">مدیریت دانش‌آموزان</h2>
+						<a href="{{ route('show_student_create') }}"
+							class="bg-[#cbcdda] text-gray-800 hover:bg-zinc-500 hover:text-white rounded px-4 py-2 text-sm font-medium">افزودن دانش‌آموز جدید</a>
+					</div>
 					<div class=" min-h-[60vh] w-full flex justify-center items-center">
 						<form action="{{route('submit_grades')}}" class="w-full" method="post">
 							<div id="desktopTable" class="md:table hidden w-full">

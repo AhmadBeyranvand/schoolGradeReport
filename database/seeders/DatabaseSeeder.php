@@ -28,11 +28,11 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make("12345678")
         ]);
         User::create([
-            'first_name' => 'خانم',
-            'last_name' => 'گودرزی',
-            'name' => 'خانم گودرزی',
+            'first_name' => 'معاون',
+            'last_name' => 'اجرایی',
+            'name' => 'معاون اجرایی',
             'isAdmin' => true,
-            'username' => 'goodarzi916',
+            'username' => 'farabi73',
             'password' => Hash::make("12345678")
         ]);
 

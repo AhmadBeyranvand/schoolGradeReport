@@ -54,6 +54,21 @@
                         <img class="rounded-full ring-2 ring-white w-12 h-12" src="/static/books/5.jpg" alt="">
                     </div>
                 </a>
+
+                @if ($countOfPendingPreRegistrations > 0)
+                    <a href="{{ route('admin_pre_registrations') }}"
+                        class="bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 2xl:flex-row xl:flex-col md:flex-row flex-col hover:bg-yellow-200 dark:hover:bg-yellow-800/50 p-8 rounded-3xl justify-between mt-6 mx-auto flex xl:w-11/12 w-full text-yellow-800 dark:text-yellow-200">
+                        <div class="flex flex-col gap-3 2xl ">
+                            <strong class="2xl:tex-right xl:text-center text-right">پیش‌ثبت‌نام‌های در انتظار بررسی</strong>
+                            <p class="2xl:tex-right xl:text-center text-right">{{ $countOfPendingPreRegistrations }} درخواست جدید</p>
+                        </div>
+                        <div class="relative flex items-center 2xl:justify-start xl:justify-center justify-start book-stack 2xl:mt-0 xl:mt-5 md:mt-0 mt-5">
+                            <img class="rounded-full ring-2 ring-white w-12 h-12" src="/static/books/1.jpg" alt="">
+                            <img class="rounded-full ring-2 ring-white w-12 h-12" src="/static/books/2.jpg" alt="">
+                            <img class="rounded-full ring-2 ring-white w-12 h-12" src="/static/books/3.jpg" alt="">
+                        </div>
+                    </a>
+                @endif
             </div>
         </section>
         <section class="mt-10 relative rounded-3xl">

@@ -46,4 +46,10 @@
         </div>
     </form>
 
+    <div class="mt-10 text-center">
+        <p class="text-gray-600 dark:text-gray-400 mb-3">دانش‌آموز جدید برای پذیرش در مدرسه؟
+            <a href="{{ route('pre_registration_create') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">درخواست پیش‌ثبت‌نام جدید</a>
+        </p>
+    </div>
+
 </x-guest-layout>

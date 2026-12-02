@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Classroom;
 use App\Models\Course;
+use App\Models\Field;
 use App\Models\Grade;
 use DB;
 use Illuminate\Http\Request;
+use Validator;
 
 class CourseController extends Controller
 {
@@ -41,5 +43,73 @@ class CourseController extends Controller
         }
         return $data;
         
+    }
+    public function showCourseManager()
+    {
+        $courses = Course::with('field')->orderBy('level')->orderBy('title')->get();
+        $fields = Field::all();
+        return view('admin.courseManager.list', ['courses' => $courses, 'fields' => $fields]);
+    }
+    public function showCourseCreate()
+    {
+        $fields = Field::all();
+        return view('admin.courseManager.create', ['fields' => $fields]);
+    }
+    public function storeCourse(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => ['required', 'string', 'max:255'],
+            'unit' => ['required', 'numeric', 'between:1,10'],
+            'level' => ['required', 'numeric', 'between:1,12'],
+            'field_id' => ['required', 'exists:fields,id'],
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors())->withInput();
+        }
+        $course = Course::create([
+            'title' => $request->get('title'),
+            'unit' => $request->get('unit'),
+            'level' => $request->get('level'),
+            'field_id' => $request->get('field_id'),
+        ]);
+        if ($course) {
+            return redirect(route('show_course_manager'))->with('status', __('درس با موفقیت اضافه شد'));
+        }
+        return redirect()->back()->with('error', 'خطا در هنگام افزودن درس');
+    }
+    public function showCourseEdit($id)
+    {
+        $course = Course::findOrFail($id);
+        $fields = Field::all();
+        return view('admin.courseManager.edit', ['course' => $course, 'fields' => $fields]);
+    }
+    public function updateCourse($id, Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => ['required', 'string', 'max:255'],
+            'unit' => ['required', 'numeric', 'between:1,10'],
+            'level' => ['required', 'numeric', 'between:1,12'],
+            'field_id' => ['required', 'exists:fields,id'],
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors())->withInput();
+        }
+        $course = Course::findOrFail($id);
+        $course->title = $request->get('title');
+        $course->unit = $request->get('unit');
+        $course->level = $request->get('level');
+        $course->field_id = $request->get('field_id');
+        if ($course->save()) {
+            return redirect(route('show_course_manager'))->with('status', __('درس با موفقیت بروزرسانی شد'));
+        }
+        return redirect()->back()->with('error', 'خطا در هنگام بروزرسانی درس');
+    }
+    public function destroyCourse($id)
+    {
+        $course = Course::findOrFail($id);
+        if ($course->delete()) {
+            return redirect(route('show_course_manager'))->with('status', __('درس با موفقیت حذف شد'));
+        }
+        return redirect()->back()->with('error', 'خطا در هنگام حذف درس');
     }
 }

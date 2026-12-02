@@ -6,6 +6,7 @@ use App\Models\Classroom;
 use App\Models\Course;
 use App\Models\Field;
 use App\Models\Grade;
+use App\Models\PreRegistration;
 use App\Models\User;
 use DB;
 use Illuminate\Http\Request;
@@ -40,6 +41,7 @@ class AdminController extends Controller
         $data = [
             'countOfStudents' => User::where('isAdmin', false)->count(),
             'countOfCourses' => Course::count(),
+            'countOfPendingPreRegistrations' => PreRegistration::where('status', 'pending')->count(),
             'lastGradeTime' => $noData ? "بدون نمره" : Jalalian::forge(Grade::orderBy('created_at', 'desc')->first()->created_at)->format('%Y/%m/%d  H:i'),
             'numberOfRejected' => $noData ? "0" : Grade::where("amount", "<", "10")->where("amount", "<>", 0)->count(),
             'averageGrades' => [],
@@ -95,6 +97,44 @@ class AdminController extends Controller
         $students = User::where('isAdmin', false)->get();
         $classrooms = Classroom::all();
         return view("admin.studentManager.list", ['students' => $students, 'classrooms' => $classrooms]);
+    }
+    public function showStudentCreate()
+    {
+        $classrooms = Classroom::all();
+        return view("admin.studentManager.create", ['classrooms' => $classrooms]);
+    }
+    public function storeStudent(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            "first_name" => ['required'],
+            "last_name" => ['required'],
+            "father_name" => ['required'],
+            "national_code" => ['required', 'unique:users,national_code'],
+            "username" => ['required', 'unique:users,username'],
+            "phone" => ['required', 'unique:users,phone'],
+            "password" => ['required', 'min:8'],
+            "classroom_id" => ['required', 'exists:classrooms,id'],
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator->errors())->withInput();
+        }
+        $student = new User();
+        $student->first_name = $request->get("first_name");
+        $student->last_name = $request->get("last_name");
+        $student->father_name = $request->get("father_name");
+        $student->national_code = $request->get("national_code");
+        $student->username = $request->get("username");
+        $student->phone = $request->get("phone");
+        $student->name = $request->get("first_name") . ' ' . $request->get("last_name");
+        $student->password = $request->get("password");
+        $student->classroom_id = $request->get("classroom_id");
+        $student->isAdmin = false;
+        $student->isActive = true;
+
+        if ($student->save()) {
+            return redirect(route('show_student_manager'))->with('status', __('دانش‌آموز با موفقیت اضافه شد'));
+        }
+        return redirect()->back()->with('error', 'خطا در هنگام افزودن دانش‌آموز');
     }
     public function showStudentEdit($id)
     {
